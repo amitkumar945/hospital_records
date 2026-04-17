@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Patient Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Hospital Patient Record System</h1>
+            <p>Manage patient records with real-time search & filters</p>
+        </header>
+
+        <!-- Search & Filter -->
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="🔍 Search name or disease...">
+            <select id="doctor-filter">
+                <option value="">All Doctors</option>
+            </select>
+            <button onclick="loadPatients()">Filter</button>
+        </div>
+
+        <!-- Add Patient Form -->
+        <div class="form-section">
+            <h2>Add/Update Patient</h2>
+            <input type="hidden" id="edit-id">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age" min="0" max="120" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Disease</label>
+                    <input type="text" id="disease" required>
+                </div>
+                <div class="form-group">
+                    <label>Doctor</label>
+                    <input type="text" id="doctor" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="Admitted">Admitted</option>
+                        <option value="Discharged">Discharged</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Visit Date</label>
+                    <input type="date" id="visit_date">
+                </div>
+            </div>
+            
+            <button onclick="savePatient()">💾 Save Patient</button>
+            <button onclick="clearForm()">🆕 New Patient</button>
+        </div>
+
+        <!-- Patients List -->
+        <div class="patients-section">
+            <h2>📋 All Patients (<span id="count">0</span>)</h2>
+            <div id="patients-list" class="patients-grid"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
